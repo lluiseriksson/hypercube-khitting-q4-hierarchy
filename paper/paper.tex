@@ -82,7 +82,7 @@ exists and satisfies $k/2^d \le \gamma_d^{(k)} \le \gamma_d^{(k+1)}$.
 In dimension~$2$, Kostochka~\cite{kostochka1976} and Johnson--Entringer~\cite{johnson_entringer1989} determined $\gamma_2^{(1)} = 1/3$, while $\gamma_2^{(2)} = 1/2$ follows trivially from $Q_2$-averaging and parity.
 In dimension~$3$, Baber~\cite{baber2012} used Razborov's flag algebras~\cite{razborov2007} to prove the exact value $\gamma_3^{(2)} = 1/3$ (strictly separating $\gamma_3^{(1)} \le 1/4 < \gamma_3^{(2)} = 1/3$), while $\gamma_3^{(4)} = 1/2$ is immediate from $Q_3$-averaging ($4/8 = 1/2$).
 In dimension~$4$, companion $Q_5$-lifted flag-algebra certificates established $\gamma_4^{(1)} > 3/20$~\cite{eriksson2026q4hit} and the strict $2$-hitting separation $\gamma_4^{(1)} \le 1/5 < 21/100 < \gamma_4^{(2)} \le 1/4$~\cite{eriksson2026q4v}.
-In the upper half $9 \le k \le 16$, complements of modular layers give $\gamma_4^{(9)} \le \gamma_4^{(10)} \le 2/3$ (mod~$3$), $\gamma_4^{(11)} \le 3/4$ (mod~$4$), and $\gamma_4^{(12)} \le 4/5$ (mod~$5$), whereas $\gamma_4^{(13)} = \gamma_4^{(14)} = \gamma_4^{(15)} = \gamma_4^{(16)} = 1$ follow immediately by a radius-$1$ double count: if $|S \cap V(C)| \le 3$ for every $Q_4$-subcube $C$, then every Hamming ball $B_1(w)$ contains at most $3$ vertices of $S$ (any $4$ vertices in $B_1(w)$ lie in a common $Q_4$), yielding $(n+1)|S| \le 3 \cdot 2^n$ and $|S|/2^n \to 0$.
+In the upper half $9 \le k \le 16$, the complement of a mod-$3$ layer gives $\gamma_4^{(9)} \le \gamma_4^{(10)} \le 2/3$ (since each mod-$3$ layer hits every $Q_4$ in at most $6$ vertices, leaving $\ge 10$), whereas $\gamma_4^{(13)} = \gamma_4^{(14)} = \gamma_4^{(15)} = \gamma_4^{(16)} = 1$ follow immediately by a radius-$1$ double count: if $|S \cap V(C)| \le 3$ for every $Q_4$-subcube $C$, then every Hamming ball $B_1(w)$ contains at most $3$ vertices of $S$ (any $4$ vertices in $B_1(w)$ lie in a common $Q_4$), yielding $(n+1)|S| \le 3 \cdot 2^n$ and $|S|/2^n \to 0$.
 However, no non-trivial exact value of $\gamma_4^{(k)}$ for $k \in \{1,\dots,7\} \cup \{9,\dots,12\}$ was previously known, nor were strict separations established across the lower hierarchy $3 \le k \le 7$ up to the parity threshold $\gamma_4^{(8)} = 1/2$.
 
 \subsection{Main Results}
@@ -192,7 +192,13 @@ R_{23}(S) \le \frac{d_{23}^{\max}}{48 D_{\mathrm{sc}}(n-3)}, \qquad
 R_{02}^{(1)}(S) \le \frac{\mathrm{ov}_1^{\max}}{12 D_{\mathrm{sc}}(n-3)}, \qquad
 R_{02}^{(2)}(S) \le \frac{d_{02}^{\max}}{4 D_{\mathrm{sc}}(n-2)(n-3)},
 \]
-where $d_{23}^{\max} := \max_{\sigma, e} Q_{23}^{(\sigma)}[e,e]$, $\mathrm{ov}_1^{\max} := \max_{t, f_1, f_2} Q_{02}^{(t)}[f_1, f_2]$, and $d_{02}^{\max} := \max_{t, f} Q_{02}^{(t)}[f,f]$.
+where the three constants are local subcube-orbit sums over all $Q_3$- and $Q_2$-orbits:
+\begin{align*}
+d_{23}^{\max} &:= \max_{K \in \mathcal{Q}_3} \sum_{R \text{ ori. } Q_2 \subset K} Q_{23}^{(S|_R)}[e_{K \setminus R}, e_{K \setminus R}],\\
+\mathrm{ov}_1^{\max} &:= \max_{K \in \mathcal{Q}_3} \sum_{v \in V(K)} \sum_{\substack{I, J \subset \mathrm{dir}(K) \\ |I|=|J|=2,\; |I \cap J|=1}} Q_{02}^{(\mathbf{1}_S(v))}[f(v,I), f(v,J)],\\
+d_{02}^{\max} &:= \max_{F \in \mathcal{Q}_2} 2 \sum_{v \in V(F)} Q_{02}^{(\mathbf{1}_S(v))}[f(v,\mathrm{dir}(F)), f(v,\mathrm{dir}(F))],
+\end{align*}
+summing over the $|B_3| = 48$ oriented $Q_2$-faces of $K$, the $48$ single-coordinate overlap triples $(v, I, J)$ in $K$, and the $|B_2| = 8$ symmetries of $F$, respectively.
 Combining the $O(1/(n-3))$ terms via $C_1 := \frac{d_{23}^{\max}}{48 D_{\mathrm{sc}}} + \frac{\mathrm{ov}_1^{\max}}{12 D_{\mathrm{sc}}}$ and $C_2 := \frac{d_{02}^{\max}}{4 D_{\mathrm{sc}}}$ produces the explicit all-$n$ finite-dimension envelope
 \begin{equation}\label{eq:env}
 \frac{|S|}{2^n} \;\le\; L + \frac{C_1}{n - 3} + \frac{C_2}{(n - 2)(n - 3)}

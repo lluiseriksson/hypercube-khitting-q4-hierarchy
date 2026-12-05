@@ -285,7 +285,7 @@ def main() -> None:
     assert Fraction(79798843, 102400000) < Fraction(39, 50) < Fraction(4, 5)
     assert Fraction(6212457, 8000000) < Fraction(78, 100) < Fraction(4, 5)
     elapsed_ms = (time.monotonic_ns() - t0) // 1_000_000
-    print(f"[5/5] PASS: Complete Q_4 k-hitting hierarchy ordering verified ({elapsed_ms} ms total)")
+    print(f"[5/5] PASS: Lower Q_4 k-hitting hierarchy ordering verified ({elapsed_ms} ms total)")
 
 
 if __name__ == "__main__":

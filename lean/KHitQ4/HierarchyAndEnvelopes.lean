@@ -147,7 +147,7 @@ theorem weightedSqSum_nonneg : ∀ xs : List (Nat × Int), 0 ≤ weightedSqSum x
       have hrest : 0 ≤ weightedSqSum rest := weightedSqSum_nonneg rest
       omega
 
-/-! ## 3. Exact Rational Certificate Constants & Complete Hierarchy Separations -/
+/-! ## 3. Exact Rational Certificate Constants & Lower Hierarchy Separations -/
 
 def denEx : Nat := 92160
 def g5Target : Nat := 61440
