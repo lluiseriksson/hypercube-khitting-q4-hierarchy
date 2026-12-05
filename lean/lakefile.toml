@@ -1,0 +1,10 @@
+name = "khitting-q4-hierarchy"
+version = "0.1.0"
+defaultTargets = ["khitting-q4-hierarchy"]
+
+[[lean_lib]]
+name = "KHitQ4"
+
+[[lean_exe]]
+name = "khitting-q4-hierarchy"
+root = "Main"

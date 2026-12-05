@@ -1,0 +1,44 @@
+name: Verify Q4 k-Hitting Hierarchy Certificates & Lean 4 Formalization
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify-python:
+    name: Zero-Float Python Verifiers (Primary 6/6 + Cross-Audit 5/5)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run primary AST-audited zero-float verifier (all 7 certificates)
+        run: python3 verify/verify_zero_float.py
+      - name: Run independent cross-verifier & verbatim Fraction SOS audit
+        run: python3 verify/verify_cross_and_invariance.py
+
+  verify-lean:
+    name: Lean 4.31.0 Zero-Dependency Formalization
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan & Lean 4.31.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.31.0
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Build & verify Lean 4 library and executable
+        working-directory: lean
+        run: |
+          lake build
+          lake exe khitting-q4-hierarchy
+          python3 -c '
+          import pathlib, re
+          for p in [pathlib.Path("KHitQ4/HierarchyAndEnvelopes.lean"), pathlib.Path("KHitQ4.lean"), pathlib.Path("Main.lean")]:
+              txt = re.sub(r"/-.*?-/", "", p.read_text(encoding="utf-8"), flags=re.S)
+              txt = re.sub(r"--.*", "", txt)
+              txt = re.sub(r"\"[^\"]*\"", "", txt)
+              m = re.search(r"\b(sorry|admit|native_decide|axiom)\b", txt)
+              assert m is None, f"Forbidden token {m.group(0)} in {p}"
+          print("Lean source audit PASS: zero sorry/admit/native_decide/axiom")
+          '

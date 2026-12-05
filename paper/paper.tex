@@ -1,0 +1,261 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem*{definition}{Definition}
+\newtheorem{problem}[theorem]{Open Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\exv}{\mathrm{ex}_v}
+\newcommand{\piv}{\pi_v}
+
+\title{\bfseries Exact $5$-Hitting Density $\gamma_4^{(5)} = 1/3$ with Quantitative Stability and the Complete $k$-Hitting Hierarchy of the $4$-Cube}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For $1 \le k \le 2^d$, let $\gamma_d^{(k)}$ denote the minimum asymptotic density of a vertex subset $T \subseteq V(Q_n)$ that intersects every $d$-dimensional subcube $Q_d \subseteq Q_n$ in at least $k$ vertices (equivalently, $1 - \gamma_d^{(k)}$ is the vertex Tur\'an density of the family $\mathcal{F}_{> 2^d - k}(Q_d)$ of all subsets of $Q_d$ of size strictly exceeding $2^d - k$).
+In dimension~$4$, modular Hamming-weight layers yield the upper bounds $\gamma_4^{(1)} \le 1/5$ (mod~$5$), $\gamma_4^{(2)} \le 1/4$ (mod~$4$), $\gamma_4^{(3)} \le \gamma_4^{(4)} \le \gamma_4^{(5)} \le 1/3$ (mod~$3$), and $\gamma_4^{(6)} \le \gamma_4^{(7)} \le \gamma_4^{(8)} \le 1/2$ (mod~$2$), whereas elementary $Q_4$-averaging gives only $\gamma_4^{(k)} \ge k/16$ (leaving $\gamma_4^{(5)} \in [5/16, 1/3]$ open).
+
+Using an exact zero-gap rational $L D L^\top$ positive-definite flag-algebra certificate at denominator $D_Y = 240$ ($D_4 = 92{,}160$, $3{,}091$ bytes), supported on the orthogonal complement of the rank-$1$ mod-$3$ extremal moment matrices, we prove the \emph{exact} identity
+\[
+\gamma_4^{(5)} = \frac{1}{3}
+\qquad \text{with quantitative stability margin } \frac{1}{80}
+\]
+on all $369$ non-mod-$3$ admissible $Q_4$-orbits: every $(Q_4, 5)$-hitting set of density $1/3 + \varepsilon$ has at most $80\varepsilon + O(1/n)$ of its $Q_4$-subcubes outside the two mod-$3$ orbits.
+We further certify the entire $Q_4$ $k$-hitting hierarchy ($3 \le k \le 7$) and both even-distance doubly-punctured $4$-cubes via compact exact integer Cholesky certificates ($27{,}880$ bytes total):
+\begin{align*}
+\gamma_4^{(2)} \le \frac{1}{4} < \frac{5{,}271{,}571}{20{,}480{,}000} &\le \gamma_4^{(3)} \le \gamma_4^{(4)} \le \gamma_4^{(5)} = \frac{1}{3},
+\qquad \gamma_4^{(4)} \ge \frac{59{,}870{,}137}{192{,}000{,}000} > \frac{31}{100},\\
+\gamma_4^{(5)} = \frac{1}{3} < \frac{43}{100} < \frac{165{,}741{,}439}{384{,}000{,}000} &\le \gamma_4^{(6)} \le \gamma_4^{(7)} \le \gamma_4^{(8)} = \frac{1}{2},
+\qquad \gamma_4^{(7)} \ge \frac{30{,}835{,}573}{64{,}000{,}000} > \frac{48}{100},
+\end{align*}
+establishing unconditional strict separations $\gamma_4^{(2)} < \gamma_4^{(3)}$ and $\gamma_4^{(5)} < \gamma_4^{(6)}$, together with strict $4/5$ separation for both even-distance doubly-punctured $4$-cubes:
+$\piv(Q_4 \setminus \{0000, 1111\}) \le \frac{79{,}798{,}843}{102{,}400{,}000} < \frac{39}{50} < \frac{4}{5}$ and
+$\frac{3}{4} \le \piv(Q_4 \setminus \{0000, 0011\}) \le \frac{6{,}212{,}457}{8{,}000{,}000} < \frac{78}{100} < \frac{4}{5}$.
+Every theorem includes an explicit all-$n$ finite-dimension envelope (for example, $\exv(Q_n, \mathcal{F}_{\ge 12}(Q_4))/2^n \le \frac{2}{3} + \frac{359}{80(n-3)} + \frac{53}{30(n-2)(n-3)} < 11/16$ for all $n \ge 219$), verified by dual AST-audited zero-float pure-stdlib Python scripts (including verbatim exact \texttt{Fraction} global-to-local SOS identity audits) and a zero-dependency Lean~4.31.0 formalization.
+\end{abstract}
+
+\section{Introduction}
+
+Let $Q_n$ denote the $n$-dimensional hypercube graph on vertex set $V(Q_n) = \{0,1\}^n$.
+The vertex-hitting problem for $d$-dimensional subcubes $Q_d \subseteq Q_n$---originating with Kostochka~\cite{kostochka1976} and Johnson--Entringer~\cite{johnson_entringer1989}, and developed systematically by Alon--Krech--Szab\'o~\cite{aks2007}, Johnson--Talbot~\cite{johnson_talbot2010}, Baber~\cite{baber2012}, and Goldwasser et al.~\cite{goldwasser2018}---asks for the minimum asymptotic density of a vertex subset $T \subseteq V(Q_n)$ intersecting every $Q_d$-subcube in at least $k$ vertices.
+
+\begin{definition}[$k$-hitting density of $Q_d$-subcubes]
+For integers $d \ge 1$ and $1 \le k \le 2^d$, a subset $T \subseteq V(Q_n)$ is a \emph{$k$-hitting set for $Q_d$} if $|T \cap V(C)| \ge k$ for every $Q_d$-subcube $C \subseteq Q_n$; equivalently, its complement $S = V(Q_n) \setminus T$ satisfies $|S \cap V(C)| \le 2^d - k$ for every $C \in \mathcal{Q}_d(Q_n)$, i.e., $S$ avoids the family $\mathcal{F}_{> 2^d - k}(Q_d)$ of all subsets of $Q_d$ of size $> 2^d - k$.
+By subcube averaging, the minimum density $\min_T |T|/2^n$ is non-decreasing in $n$, so the limit
+\[
+\gamma_d^{(k)} := \lim_{n \to \infty} \min_{\substack{T \subseteq V(Q_n) \\ \forall C \in \mathcal{Q}_d(Q_n),\, |T \cap V(C)| \ge k}} \frac{|T|}{2^n}
+\]
+exists and satisfies $k/2^d \le \gamma_d^{(k)} \le \gamma_d^{(k+1)}$.
+\end{definition}
+
+In dimension~$2$, Kostochka~\cite{kostochka1976} and Johnson--Entringer~\cite{johnson_entringer1989} determined $\gamma_2^{(1)} = 1/3$, while $\gamma_2^{(2)} = 1/2$ follows trivially from $Q_2$-averaging and parity.
+In dimension~$3$, Baber~\cite{baber2012} used Razborov's flag algebras~\cite{razborov2007} to prove the exact value $\gamma_3^{(2)} = 1/3$ (strictly separating $\gamma_3^{(1)} \le 1/4 < \gamma_3^{(2)} = 1/3$), while $\gamma_3^{(4)} = 1/2$ is immediate from $Q_3$-averaging ($4/8 = 1/2$).
+In dimension~$4$, companion $Q_5$-lifted flag-algebra certificates established $\gamma_4^{(1)} > 3/20$~\cite{eriksson2026q4hit} and the strict $2$-hitting separation $\gamma_4^{(1)} \le 1/5 < 21/100 < \gamma_4^{(2)} \le 1/4$~\cite{eriksson2026q4v}.
+However, no exact value of $\gamma_4^{(k)}$ for any non-trivial $k \notin \{8, 16\}$ was previously known, nor were strict separations established across the higher steps $k = 3, 4, 5, 6, 7$ of the $Q_4$ hitting hierarchy.
+
+\subsection{Main Results}
+
+We settle $\gamma_4^{(5)} = 1/3$ \emph{exactly} with a quantitative stability theorem, establish strict separations across both modular thresholds ($\gamma_4^{(2)} < \gamma_4^{(3)}$ and $\gamma_4^{(5)} < \gamma_4^{(6)}$), certify sharp bounds for all remaining steps $k \in \{3,4,6,7\}$, and resolve the $4/5$ separation for both even-distance doubly-punctured $4$-cubes.
+
+\begin{theorem}[Exact $5$-hitting density $\gamma_4^{(5)} = 1/3$ and quantitative stability]\label{thm:exact5}
+The $5$-hitting density of $4$-cubes in $Q_n$ is exactly
+\[
+\gamma_4^{(5)} = \frac{1}{3}
+\qquad \Longleftrightarrow \qquad
+\lim_{n \to \infty} \frac{\exv(Q_n, \mathcal{F}_{\ge 12}(Q_4))}{2^n} = \frac{2}{3}.
+\]
+Furthermore, for every $n \ge 4$ and every $(Q_4, 5)$-hitting set $T \subseteq V(Q_n)$, let $\delta_{\mathrm{non\text{-}mod3}}(T)$ be the fraction of $Q_4$-subcubes $C \in \mathcal{Q}_4(Q_n)$ whose induced complement $C \setminus T$ lies outside the two mod-$3$ Hamming-weight orbits (orbits $386$ and $388$ of $B_4$, of sizes $11$ and $10$). Then we have the explicit finite-$n$ stability inequality
+\begin{equation}\label{eq:stab}
+\frac{|T|}{2^n} \;\ge\; \frac{1}{3} + \frac{1}{80}\,\delta_{\mathrm{non\text{-}mod3}}(T) - \frac{359}{80\,(n - 3)} - \frac{53}{30\,(n - 2)(n - 3)}.
+\end{equation}
+In particular, $\delta_{\mathrm{non\text{-}mod3}}(T) \le 80\,(|T|/2^n - 1/3) + O(1/n)$, and $\min_T |T|/2^n > 5/16$ (strictly beating $Q_4$-averaging) for every finite dimension $n \ge 219$ (sharp at $n = 218$).
+\end{theorem}
+
+\begin{theorem}[Complete $Q_4$ $k$-hitting hierarchy ($3 \le k \le 7$) and strict separations]\label{thm:hierarchy}
+The $k$-hitting densities of $Q_4$-subcubes satisfy the exact rational bounds
+\begin{align*}
+\gamma_4^{(2)} \;\le\; \frac{1}{4} \;<\; \frac{5{,}271{,}571}{20{,}480{,}000} &= 0.257400927734375 \;\le\; \gamma_4^{(3)} \;\le\; \frac{1}{3},\\
+\frac{31}{100} \;<\; \frac{59{,}870{,}137}{192{,}000{,}000} &= 0.311823630208333\ldots \;\le\; \gamma_4^{(4)} \;\le\; \frac{1}{3},\\
+\gamma_4^{(5)} = \frac{1}{3} \;<\; \frac{43}{100} \;<\; \frac{165{,}741{,}439}{384{,}000{,}000} &= 0.431618330729166\ldots \;\le\; \gamma_4^{(6)} \;\le\; \frac{1}{2},\\
+\frac{48}{100} \;<\; \frac{30{,}835{,}573}{64{,}000{,}000} &= 0.481805828125 \;\le\; \gamma_4^{(7)} \;\le\; \gamma_4^{(8)} = \frac{1}{2}.
+\end{align*}
+In particular, both threshold jumps $\gamma_4^{(2)} < \gamma_4^{(3)}$ and $\gamma_4^{(5)} < \gamma_4^{(6)}$ are strictly separated unconditionally.
+\end{theorem}
+
+\begin{theorem}[Even-distance doubly-punctured $4$-cubes]\label{thm:doubly}
+Let $Q_4^{(-2, d)} := Q_4 \setminus \{u, v\}$ denote the $14$-vertex induced subgraph obtained by deleting two vertices at Hamming distance $d \in \{1,2,3,4\}$ in $Q_4$.
+For both even distances ($d = 2$ and the antipodal $4$-dimensional $C_6$-analogue $d = 4$), the vertex Tur\'an density strictly separates below Kostochka's $4/5$ barrier:
+\begin{align*}
+\frac{2}{3} \;\le\; \piv\bigl(Q_4^{(-2,4)}\bigr) &\;\le\; \frac{79{,}798{,}843}{102{,}400{,}000} = 0.779285576171875 \;<\; \frac{39}{50} \;<\; \frac{4}{5} \;\le\; \piv(Q_4),\\
+\frac{3}{4} \;\le\; \piv\bigl(Q_4^{(-2,2)}\bigr) &\;\le\; \frac{6{,}212{,}457}{8{,}000{,}000} = 0.776557125 \;<\; \frac{78}{100} \;<\; \frac{4}{5} \;\le\; \piv(Q_4).
+\end{align*}
+Moreover, finite-$n$ separation below $4/5$ holds for all $n \ge 408$ ($d = 4$, sharp at $n = 407$) and for all $n \ge 395$ ($d = 2$, sharp at $n = 394$).
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/khitting_q4_hierarchy.pdf}
+\caption{Summary of Theorems~\ref{thm:exact5}--\ref{thm:doubly}.
+(a) Complete $Q_4$ $k$-hitting hierarchy ($1 \le k \le 8$), showing exact $\gamma_4^{(5)} = 1/3$ (stability $1/80$), strict separations $\gamma_4^{(2)} \le 1/4 < \gamma_4^{(3)}$ and $\gamma_4^{(5)} = 1/3 < \gamma_4^{(6)}$, and comparison against trivial $Q_4$-averaging ($k/16$) and modular layer upper bounds ($1/5, 1/4, 1/3, 1/2$).
+(b) Explicit all-$n$ finite-dimension envelopes for $\mathcal{F}_{\ge 12}(Q_4)$ ($< 11/16$ for $n \ge 219$) and both even-distance doubly-punctured $4$-cubes ($< 4/5$ for $n \ge 395$ and $n \ge 408$).}
+\label{fig:khit}
+\end{figure}
+
+\section{Modular Layer Constructions and Parity Dichotomy}
+
+\begin{proposition}[Modular layer upper bounds on $\gamma_4^{(k)}$ and doubly-punctured lower bounds]\label{prop:layers}
+For every $n \ge 4$:
+\begin{enumerate}[label=(\alph*), leftmargin=2em, itemsep=2pt]
+\item \textbf{Mod-$3$ layers ($\gamma_4^{(5)} \le 1/3$):}
+Every residue class $L_{n,r}^{(3)} = \{x \in \{0,1\}^n : |x|_1 \equiv r \pmod 3\}$ ($r \in \{0,1,2\}$) intersects every $Q_4$-subcube in $\binom{4}{0}+\binom{4}{3} = 5$, $\binom{4}{1}+\binom{4}{4} = 5$, or $\binom{4}{2} = 6$ vertices (all $\ge 5$).
+By three-way pigeonhole, $\min_r |L_{n,r}^{(3)}| \le 2^n/3$, proving $\gamma_4^{(3)} \le \gamma_4^{(4)} \le \gamma_4^{(5)} \le 1/3$ and $\piv(Q_4^{(-2,4)}) \ge 2/3$.
+\item \textbf{Mod-$2$ parity ($\gamma_4^{(8)} = 1/2$):}
+Each parity class intersects every $Q_4$ in exactly $\binom{4}{0}+\binom{4}{2}+\binom{4}{4} = \binom{4}{1}+\binom{4}{3} = 8$ vertices, proving $\gamma_4^{(6)} \le \gamma_4^{(7)} \le \gamma_4^{(8)} \le 1/2$, while $Q_4$-averaging gives $\gamma_4^{(8)} \ge 8/16 = 1/2$.
+\item \textbf{Mod-$4$ distance-$2$ avoidance ($\piv(Q_4^{(-2,2)}) \ge 3/4$):}
+Each mod-$4$ layer $L_{n,r}^{(4)}$ intersects a $Q_4$-subcube of base weight $w$ either in $\{0000, 1111\}$ (exact count $2$, Hamming distance $4 \neq 2$, when $w \equiv r \pmod 4$) or in $4, 6, 4 \ge 4$ vertices otherwise.
+Hence its complement $V(Q_n) \setminus L_{n,r}^{(4)}$ induces no copy of $Q_4^{(-2,2)}$ (every $Q_4$-subcube has either $\le 12$ vertices or misses an antipodal pair), yielding $\piv(Q_4^{(-2,2)}) \ge 3/4$ by four-way pigeonhole.
+\end{enumerate}
+\end{proposition}
+
+\begin{remark}[Even vs.\ odd deletion distance]
+Every induced copy of $Q_4^{(-2, d)}$ in $Q_n$ ($d \in \{2, 4\}$) spans a unique $Q_4$-subcube: for $d = 2$ (say missing $\{0000, 0011\}$), the antipodal vertex $1111$ has all four neighbors in $Q_4^{(-2,2)}$ and layer-by-layer common-neighbor rigidity fixes the entire $Q_4$-subcube; for $d = 4$ (missing $\{0000, 1111\}$), every weight-$1$ vertex has three weight-$2$ neighbors forming three $C_4$'s with common weight-$3$ completions that uniquely determine all four coordinate directions.
+Numerically, the $Q_4$-level SDP separates both even-distance deletions ($d = 2$: $0.7764$, $d = 4$: $0.7792$) strictly below $4/5$, whereas both odd-distance deletions ($d = 1, 3$) plateau at $4/5$.
+\end{remark}
+
+\section{Exact Zero-Gap Rational \texorpdfstring{$L D L^\top$}{LDL\^{}T} Proof of \texorpdfstring{$\gamma_4^{(5)} = 1/3$}{gamma\_4\^{}(5) = 1/3} and Stability}
+
+For any vertex subset $S \subseteq V(Q_n)$ ($n \ge 4$), we use the two $Q_4$-scale positive semidefinite flag-algebra blocks $Q_{02}^{(t)} \in \Z^{6 \times 6}_{\succeq 0}$ ($t \in \{0,1\}$, rooted at a vertex $v$ with $Q_2$-flag index $f(v, \{a,b\}) = (\mathbf{1}_S(v \oplus e_a) + \mathbf{1}_S(v \oplus e_b)) + 3\,\mathbf{1}_S(v \oplus e_a \oplus e_b) \in \{0,\dots,5\}$) and $Q_{23}^{(\sigma)} \in \Z^{16 \times 16}_{\succeq 0}$ ($\sigma \in \{0,1,3,6,7,15\}$, rooted at an oriented $Q_2$-subcube with parallel $Q_2$-extension $e \in \{0,\dots,15\}$; zero off those $6$ canonical types).
+At integer denominator scale $D_{\mathrm{sc}}$ ($D_{\mathrm{sc}} = D_Y = 240$ for Theorem~\ref{thm:exact5}; $D_{\mathrm{sc}} = S^2 = 16{,}000{,}000$ for Theorems~\ref{thm:hierarchy}--\ref{thm:doubly}), let $D_4 := 384 D_{\mathrm{sc}}$.
+For each $Q_4$-subcube $H$, its exact integer local score is
+\begin{align*}
+f_4(H) :={}& 24 D_{\mathrm{sc}} |S \cap V(H)|
+ + 4 \sum_{v \in V(H)} \sum_{\{I, J\} \text{ disj.}} Q_{02}^{(\mathbf{1}_S(v))}[f(v,I), f(v,J)] \\
+&+ 2 \sum_{(R \text{ ori. } Q_2,\, c_1 \neq c_2) \subset H} Q_{23}^{(S|_R)}[e_{c_1}, e_{c_2}],
+\end{align*}
+yielding the exact global-to-local sum-of-squares identity on $Q_n$ ($n \ge 4$):
+\begin{equation}\label{eq:q4sos}
+\frac{|S|}{2^n} + \Sigma_{02}(S) + \Sigma_{23}(S)
+\;=\; \frac{1}{N_4(n)\,D_4} \sum_{H \in \mathcal{Q}_4(Q_n)} f_4(H) + R_{02}^{(1)}(S) + R_{23}(S) + R_{02}^{(2)}(S),
+\end{equation}
+where $\Sigma_{02}(S), \Sigma_{23}(S) \ge 0$, $R_{23}(S) \le d_{23}^{\max}/(48 D_{\mathrm{sc}}(n-3))$, $R_{02}^{(1)}(S) \le \mathrm{ov}_1^{\max}/(12 D_{\mathrm{sc}}(n-3))$, and $R_{02}^{(2)}(S) \le d_{02}^{\max}/(4 D_{\mathrm{sc}}(n-2)(n-3))$.
+
+\subsection{Orthogonal-Complement Projection onto the Mod-\texorpdfstring{$3$}{3} Extremal Nullspace}
+
+To prove $\gamma_4^{(5)} = 1/3$ with \emph{zero} rounding loss (avoiding any floating-point gap above $2/3$), observe that on a mod-$3$ extremal set $S_{n,r} = \{x : |x|_1 \not\equiv r \pmod 3\}$, every $Q_4$-subcube lies in one of two $B_4$-orbits: orbit $386$ (size $11$, weight $2/3$) or orbit $388$ (size $10$, weight $1/3$), giving exact average density $\frac{2}{3}\cdot\frac{11}{16} + \frac{1}{3}\cdot\frac{10}{16} = \frac{2}{3}$.
+Computing the combined extremal moment matrices $M_{\mathrm{ext}} := 2 M[386] + M[388]$ reveals a striking algebraic collapse:
+\begin{itemize}[leftmargin=1.6em, itemsep=2pt]
+\item $M_{23,\mathrm{ext}}^{(\sigma)} \equiv 0$ identically for $\sigma \in \{0, 1, 3, 15\}$ (so we set $Q_{23}^{(\sigma)} := 0$ on those four types);
+\item The four remaining moment matrices $M_{02,\mathrm{ext}}^{(0)}$, $M_{02,\mathrm{ext}}^{(1)}$, $M_{23,\mathrm{ext}}^{(6)}$, and $M_{23,\mathrm{ext}}^{(7)}$ each have \textbf{exact rank~$1$}, spanned by the primitive integer vectors
+\begin{align*}
+w_{02}^{(0)} &= (0, 0, 1, 0, 0, 1)^\top, &
+w_{02}^{(1)} &= (0, 0, 1, 1, 2, 0)^\top,\\
+w_{23}^{(6)} &= e_{11} + e_{13} \in \Z^{16}, &
+w_{23}^{(7)} &= e_{9} + e_{14} \in \Z^{16}.
+\end{align*}
+\end{itemize}
+Let $B_{02}^{(0)}, B_{02}^{(1)} \in \Z^{5 \times 6}$ and $B_{23}^{(6)}, B_{23}^{(7)} \in \Z^{15 \times 16}$ be primitive integer bases for the orthogonal complements $(w_{02}^{(t)})^\perp$ and $(w_{23}^{(\sigma)})^\perp$.
+Parametrizing $Q = B^\top Y B$ with reduced matrices $Y_{02}^{(t)} \in \Z^{5 \times 5}_{\succ 0}$ and $Y_{23}^{(\sigma)} \in \Z^{15 \times 15}_{\succ 0}$ automatically enforces $\langle Q, M_{\mathrm{ext}} \rangle = 0$ identically.
+Maximizing the interior strict positive-definiteness margin together with the non-mod-$3$ orbit slack yields four integer symmetric matrices at denominator $D_Y = 240$ ($D_4 = 92{,}160$, stored in the $3{,}091$-byte file \texttt{certs/cert\_gamma4\_5\_exact.json}) satisfying:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em, itemsep=2pt]
+\item All four reduced matrices $Y_{02}^{(0)}, Y_{02}^{(1)}, Y_{23}^{(6)}, Y_{23}^{(7)}$ admit an exact rational $L D L^\top$ factorization over $\Q$ with strictly positive diagonal pivots $D_j > 0$ (hence $Q = B^\top Y B \succeq 0$ algebraically);
+\item $f_4(386) = f_4(388) = 61{,}440 = \frac{2}{3}\,D_4$ \emph{identically} (zero gap);
+\item Every one of the remaining $369$ admissible $Q_4$-orbits ($|S \cap Q_4| \le 11$) satisfies $f_4(o) \le 60{,}288 = \bigl(\frac{2}{3} - \frac{1}{80}\bigr) D_4$.
+\end{enumerate}
+Substituting $f_4(H) \le \frac{2}{3} D_4 - \frac{1}{80} D_4\,\mathbf{1}_{H \notin \{386, 388\}}$ into~\eqref{eq:q4sos} and evaluating the exact residual maxima ($d_{23}^{\max} = 10{,}992$, $\mathrm{ov}_1^{\max} = 10{,}176$, $d_{02}^{\max} = 1{,}696$, giving $C_{23} + C_{02}^{(1)} = 359/80$ and $C_{02}^{(2)} = 53/30$) yields~\eqref{eq:stab} and Theorem~\ref{thm:exact5} immediately.
+
+\begin{table}[t]
+\centering
+\caption{Exact integer certificates for Theorems~\ref{thm:exact5}--\ref{thm:doubly} ($D_4 = 92{,}160$ for $\gamma_4^{(5)}$; $D_4 = 6{,}144{,}000{,}000$ for the remaining six).}
+\label{tab:c31}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Problem & Orbits & Certified $\piv$ UB & Certified $\gamma$ LB & Cert Size & Sharp Crossover \\
+\midrule
+$\gamma_4^{(5)}$ (EXACT) & $371$ & $2 / 3$ (exact!) & $1 / 3$ (exact!) & $3{,}091$ B & $< 11/16$: $n \ge 219$ \\
+$\gamma_4^{(3)}$ ($|Q_4| \le 13$) & $396$ & $15{,}208{,}429 / 20{,}480{,}000$ & $5{,}271{,}571 / 20{,}480{,}000$ & $4{,}170$ B & $< 3/4$: $n \ge 2140$ \\
+$\gamma_4^{(4)}$ ($|Q_4| \le 12$) & $390$ & $132{,}129{,}863 / 192{,}000{,}000$ & $59{,}870{,}137 / 192{,}000{,}000$ & $3{,}225$ B & $< 3/4$: $n \ge 321$ \\
+$\gamma_4^{(6)}$ ($|Q_4| \le 10$) & $344$ & $218{,}258{,}561 / 384{,}000{,}000$ & $165{,}741{,}439 / 384{,}000{,}000$ & $4{,}717$ B & $< 5/8$: $n \ge 1108$ \\
+$\gamma_4^{(7)}$ ($|Q_4| \le 9$) & $294$ & $33{,}164{,}427 / 64{,}000{,}000$ & $30{,}835{,}573 / 64{,}000{,}000$ & $4{,}192$ B & $< 9/16$: $n \ge 577$ \\
+$Q_4^{(-2,4)}$ (antipodal) & $399$ & $79{,}798{,}843 / 102{,}400{,}000$ & $22{,}601{,}157 / 102{,}400{,}000$ & $4{,}342$ B & $< 4/5$: $n \ge 408$ \\
+$Q_4^{(-2,2)}$ (dist.\ $2$) & $399$ & $6{,}212{,}457 / 8{,}000{,}000$ & $1{,}787{,}543 / 8{,}000{,}000$ & $4{,}143$ B & $< 4/5$: $n \ge 395$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Dual Zero-Float Verification and Lean~4.31.0 Scope Audit}
+
+All seven compact certificates ($27{,}880$ bytes total; Table~\ref{tab:c31}) are audited completely outside the floating-point solver in three transparent layers:
+
+\begin{enumerate}[label=\textbf{Layer \arabic*.}, leftmargin=4.2em, itemsep=3pt]
+\item \textbf{Primary AST-audited zero-float Python verifier.}\\
+The script \texttt{verify/verify\_zero\_float.py} audits its own AST (forbidding \texttt{float}, \texttt{complex}, \texttt{/}, and non-stdlib imports) and recursively checks that every numeric value in all seven JSON certificates is an exact integer.
+From scratch, it enumerates all $402$ $B_4$-orbits of $Q_4$, executes exact \texttt{Fraction} $L D L^\top$ strict positive-definiteness factorizations on all four reduced blocks of \texttt{cert\_gamma4\_5\_exact.json}, confirms $f_4(386) = f_4(388) = 61{,}440$ and $\max_{o \notin \{386,388\}} f_4(o) = 60{,}288$ (stability margin $1/80$), verifies all six integer Cholesky certificates of Theorems~\ref{thm:hierarchy}--\ref{thm:doubly}, computes all sharp finite-$n$ residual constants and crossovers, and verifies modular layer witnesses across $Q_4 \dots Q_7$ ($6/6$ checks PASS in $0.56\,\mathrm{s}$).
+
+\item \textbf{Independent cross-verifier and SOS identity audit.}\\
+In \texttt{verify/}, \texttt{verify\_cross\_and\_invariance.py} checks Burnside orbit counts ($Q_2$: $6$, $Q_3$: $22$, $Q_4$: $402$), evaluates \emph{both} sides of the global-to-local SOS identity~\eqref{eq:q4sos} in exact \texttt{Fraction} arithmetic across all seven certificates on $Q_4$, $Q_5$, and asymmetric $Q_5$ witnesses (obtaining $\mathrm{LHS} - \mathrm{RHS} = 0$ identically in every instance), verifies the stability deficit $\ge \frac{1}{80}\delta_{\mathrm{non\text{-}mod3}}$ on a perturbed $Q_5$, and checks all strict hierarchy orderings ($5/5$ checks PASS in $0.32\,\mathrm{s}$).
+
+\item \textbf{Zero-dependency Lean~4.31.0 formalization.}\\
+The module \texttt{lean/KHitQ4/HierarchyAndEnvelopes.lean} compiles under Lean~4.31.0 with zero external dependencies, no \texttt{sorry} or \texttt{admit}, no \texttt{native\_decide}, and standard axioms only.
+It formally proves Proposition~\ref{prop:layers}'s all-$n$ mod-$3$, mod-$2$, and mod-$4$ hitting theorems and pigeonhole lower bounds, both PSD lemmas (\texttt{dotInt\_self\_nonneg} and \texttt{weightedSqSum\_nonneg}), exact zero-gap $2/3$ and $1/80$ stability arithmetic, all ten exact rational reductions and strict hierarchy separations, and universal all-$n$ monotonicity proving all seven sharp dimension crossovers of Table~\ref{tab:c31}.
+\end{enumerate}
+
+For transparency of scope: the $402$-orbit $B_4$ enumeration, exact \texttt{Fraction} $L D L^\top$ factorizations, and orbit-by-orbit score evaluations execute in Layers~1 and~2 (two independently structured pure-stdlib zero-float Python verifiers), while Layer~3 formally proves the modular layer constructions, PSD sum-of-squares lemmas, rational reductions, and universal all-$n$ envelope crossovers in Lean~4.
+
+\section{Open Problems}
+
+\begin{problem}[Exact values of $\gamma_4^{(3)}$, $\gamma_4^{(4)}$, $\gamma_4^{(6)}$, and $\gamma_4^{(7)}$]
+Theorem~\ref{thm:exact5} proves $\gamma_4^{(5)} = 1/3$ exactly, and Theorem~\ref{thm:hierarchy} establishes $\gamma_4^{(4)} \in [0.3118, 1/3]$ and $\gamma_4^{(7)} \in [0.4818, 1/2]$.
+Do $\gamma_4^{(4)} = 1/3$ and $\gamma_4^{(7)} = 1/2$ hold identically (perhaps certifiable via $Q_5$-lifted active-set flag algebras), or does there exist a non-layer $4$-hitting set of $Q_4$ of density strictly below $1/3$?
+\end{problem}
+
+\begin{problem}[Higher-dimensional exact mod-$3$ hitting constants]
+In general dimension $d$, a single mod-$3$ Hamming-weight layer hits every $Q_d$-subcube in at least $k_3(d) := \min_{r \in \Z_3} \sum_{j \equiv r \pmod 3} \binom{d}{j}$ vertices ($k_3(2) = 1$, $k_3(3) = 2$, $k_3(4) = 5$, $k_3(5) = 10$).
+Since $\gamma_2^{(1)} = 1/3$ (Kostochka), $\gamma_3^{(2)} = 1/3$ (Baber), and now $\gamma_4^{(5)} = 1/3$ (Theorem~\ref{thm:exact5}), does $\gamma_d^{(k_3(d))} = 1/3$ hold for every $d \ge 5$?
+\end{problem}
+
+\begin{problem}[Antipodal vs.\ distance-$2$ doubly-punctured $4$-cubes]
+Theorem~\ref{thm:doubly} proves $\piv(Q_4^{(-2,4)}) \le 0.7793 < 4/5$ and $3/4 \le \piv(Q_4^{(-2,2)}) \le 0.7766 < 4/5$.
+Does $\piv(Q_4^{(-2,4)}) \ge 3/4$ hold via a non-layer construction, or does antipodal deletion strictly satisfy $\piv(Q_4^{(-2,4)}) < 3/4 \le \piv(Q_4^{(-2,2)})$?
+\end{problem}
+
+\paragraph{Reproducibility.}
+All source code, all seven exact integer certificates, both AST-audited zero-float verifiers, and the zero-dependency Lean~4.31.0 project are publicly archived under the MIT license at:\\
+\url{https://github.com/lluiseriksson/hypercube-khitting-q4-hierarchy}.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
