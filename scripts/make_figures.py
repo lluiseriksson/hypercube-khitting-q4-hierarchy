@@ -29,15 +29,20 @@ def main() -> None:
     ax1.plot(ks, triv, color="#888888", ls=":", lw=1.4, marker="x", ms=5, label=r"Trivial $Q_4$-averaging ($k/16$)")
     for i, k in enumerate(ks):
         if ubs[i] > lbs[i] + 1e-9:
-            ax1.bar(k, ubs[i] - lbs[i], bottom=lbs[i], width=0.44, color="#1f77b4", alpha=0.25, edgecolor="#1f77b4", lw=1.1)
-            ax1.plot([k - 0.24, k + 0.24], [lbs[i], lbs[i]], color="#d62728", lw=2.4)
+            is_prior = k in (1, 2)
+            bar_col = "#ff7f0e" if is_prior else "#1f77b4"
+            lb_col = "#d95f02" if is_prior else "#d62728"
+            ls_lb = "--" if is_prior else "-"
+            ax1.bar(k, ubs[i] - lbs[i], bottom=lbs[i], width=0.44, color=bar_col, alpha=0.22, edgecolor=bar_col, lw=1.1, ls="--" if is_prior else "-")
+            ax1.plot([k - 0.24, k + 0.24], [lbs[i], lbs[i]], color=lb_col, lw=2.3, ls=ls_lb)
             ax1.plot([k - 0.24, k + 0.24], [ubs[i], ubs[i]], color="#2ca02c", lw=2.0)
         else:
             ax1.scatter([k], [lbs[i]], color="#d62728", s=72, zorder=6, edgecolor="#111111", lw=0.9)
     # Dummy handles
-    ax1.plot([], [], color="#d62728", lw=2.4, label=r"Certified lower bound on $\gamma_4^{(k)}$")
+    ax1.plot([], [], color="#d62728", lw=2.4, label=r"This work: certified LB on $\gamma_4^{(k)}$ ($3\leq k\leq 7$)")
+    ax1.plot([], [], color="#d95f02", lw=2.2, ls="--", label=r"Prior companion LB ($k=1,2$)")
     ax1.plot([], [], color="#2ca02c", lw=2.0, label=r"Modular layer upper bound ($1/5, 1/4, 1/3, 1/2$)")
-    ax1.scatter([], [], color="#d62728", s=55, edgecolor="#111111", lw=0.9, label=r"Exact determination ($\gamma_4^{(5)}=1/3$, $\gamma_4^{(8)}=1/2$)")
+    ax1.scatter([], [], color="#d62728", s=55, edgecolor="#111111", lw=0.9, label=r"Exact value ($\gamma_4^{(5)}=1/3$ [this work], $\gamma_4^{(8)}=1/2$)")
 
     ax1.axhline(0.25, color="#ff7f0e", ls="--", lw=1.0, alpha=0.75)
     ax1.axhline(1.0 / 3.0, color="#9467bd", ls="--", lw=1.0, alpha=0.75)
@@ -48,8 +53,8 @@ def main() -> None:
     ax1.set_xticklabels([f"$k={k}$" for k in ks])
     ax1.set_ylim(0.05, 0.56)
     ax1.set_ylabel(r"$k$-hitting density $\gamma_4^{(k)}$")
-    ax1.set_title(r"(a) Complete $Q_4$ $k$-Hitting Hierarchy ($1 \leq k \leq 8$)")
-    ax1.legend(loc="lower right", fontsize=7.4, framealpha=0.93)
+    ax1.set_title(r"(a) Lower $Q_4$ $k$-Hitting Hierarchy ($1 \leq k \leq 8$)")
+    ax1.legend(loc="lower right", fontsize=7.0, framealpha=0.93)
     ax1.grid(axis="y", ls=":", alpha=0.35)
 
     # --- Panel (b): Exact finite-n envelope for gamma_4^(5) = 1/3 & doubly-punctured Q_4 ---
@@ -64,6 +69,9 @@ def main() -> None:
     ax2.axhline(0.80, color="#666666", ls="--", lw=1.0, alpha=0.8)
     ax2.axhline(11.0 / 16.0, color="#9467bd", ls=":", lw=1.1, alpha=0.85)
     ax2.axhline(2.0 / 3.0, color="#2ca02c", ls=":", lw=1.1, alpha=0.85)
+    ax2.text(44, 0.803, r"$4/5$", fontsize=7.8, color="#555555")
+    ax2.text(14500, 11.0 / 16.0 + 0.003, r"$11/16$", fontsize=7.8, color="#6b3fa0", ha="right")
+    ax2.text(14500, 2.0 / 3.0 - 0.011, r"$2/3$", fontsize=7.8, color="#1f7a1f", ha="right")
 
     for px, py, txt, off in [
         (219, 11.0 / 16.0, r"$n=219$", (10, 12)),

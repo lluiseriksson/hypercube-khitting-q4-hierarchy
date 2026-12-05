@@ -1,19 +1,21 @@
 """Primary AST-audited, pure-stdlib, zero-float exhaustive verifier for Cycle 31:
-  The Exact k-Hitting Hierarchy of the 4-Cube & Antipodal Doubly-Punctured 4-Cubes.
+  Exact gamma_4^(5) = 1/3 with Stability, the Lower Q_4 k-Hitting Hierarchy (1 <= k <= 8),
+  and Even-Distance Doubly-Punctured 4-Cubes.
 
 Verifies 6 independent checks in exact arbitrary-precision integer and Fraction arithmetic:
-  [1/6] Self-AST audit (zero float/complex, zero arithmetic '/', stdlib whitelist) & recursive JSON int audit on all 6 certs.
+  [1/6] Self-AST audit (zero float/complex, zero arithmetic '/', stdlib whitelist) & recursive JSON int audit on all 7 certs.
   [2/6] From-scratch B_2/B_3/B_4 orbit enumeration (6 Q_2, 22 Q_3, 402 Q_4 orbits) and admissibility counts
-        for k = 3..7 (396, 390, 371, 344, 294 orbits) and Q_4 \\ {0000, 1111} (399 orbits).
+        for k = 3..7 (396, 390, 371, 344, 294 orbits) and both even-distance Q_4^{-2,d} (399, 399 orbits).
   [3/6] EXACT ZERO-GAP certification of gamma_4^(5) = 1/3 (DEN4 = 92,160, D_Y = 240):
         exact rational LDL^T strict PD factorization on all 4 reduced blocks (Y02_0, Y02_1, Y23_6, Y23_7),
         exact 61440/92160 = 2/3 on both mod-3 extremal orbits {386, 388}, and strict stability margin 1/80
         across all 369 non-mod-3 admissible Q_4 orbits!
   [4/6] Exact integer Cholesky certification of gamma_4^(3) > 1/4 >= gamma_4^(2), gamma_4^(4) > 31/100,
-        gamma_4^(6) > 43/100 > 1/3 = gamma_4^(5), gamma_4^(7) > 48/100, and pi_v(Q_4 \\ {0,15}) < 39/50 < 4/5.
-  [5/6] Exact sharp finite-n residual constants (diag23, ov1_02, diag02) & sharp dimension crossovers for all 6 theorems.
-  [6/6] All-n modular layer witness verification (mod-3 -> 5-hitting 1/3, mod-2 -> 8-hitting 1/2, mod-4 -> antipodal 3/4)
-        across Q_4, Q_5, Q_6, Q_7.
+        gamma_4^(6) > 43/100 > 1/3 = gamma_4^(5), gamma_4^(7) > 48/100, pi_v(Q_4 \\ {0000,1111}) < 39/50 < 4/5,
+        and pi_v(Q_4 \\ {0000,0011}) < 78/100 < 4/5.
+  [5/6] Exact sharp finite-n residual constants (diag23, ov1_02, diag02) & sharp dimension crossovers for all 7 certificates.
+  [6/6] All-n modular layer witness verification (mod-3 -> 5-hitting 1/3 & antipodal 2/3, mod-2 -> 8-hitting 1/2,
+        mod-4 -> distance-2 doubly-punctured 3/4) across Q_4, Q_5, Q_6, Q_7.
 """
 
 import ast
@@ -147,7 +149,7 @@ def main() -> None:
     root = here.parent.parent
     cdir = root / "certs"
 
-    # [1/6] Self-AST & recursive JSON int audit across all 6 certificates
+    # [1/6] Self-AST & recursive JSON int audit across all 7 certificates
     ast_audit(here)
     cert_names = [
         "cert_gamma4_5_exact.json",
@@ -338,7 +340,7 @@ def main() -> None:
     assert stab_margin == Fraction(1, 80)
     print(f"[3/6] PASS: EXACT gamma_4^(5) = 1/3 (61440/92160 = 2/3 ZERO GAP, 4/4 strict LDL^T PD, stability margin = {stab_margin})")
 
-    # [4/6] Exact integer Cholesky verification for gamma_4^(3), gamma_4^(4), gamma_4^(6), gamma_4^(7), Q_4\{0,15}
+    # [4/6] Exact integer Cholesky verification for gamma_4^(3), gamma_4^(4), gamma_4^(6), gamma_4^(7), Q_4\{0000,1111}, Q_4\{0000,0011}
     targets = {
         "gamma4_3": (Fraction(3, 4), "pi_v < 3/4 (gamma_4^(3) > 1/4 >= gamma_4^(2))"),
         "gamma4_4": (Fraction(69, 100), "pi_v < 69/100 (gamma_4^(4) > 31/100)"),
@@ -392,9 +394,9 @@ def main() -> None:
     for line in res_summary:
         print(f"      {line}")
 
-    # [6/6] Verify mod-3 (5-hitting), mod-2 (8-hitting), mod-4 (antipodal) witnesses on Q_4..Q_7
+    # [6/6] Verify mod-3 (5-hitting & antipodal), mod-2 (8-hitting), mod-4 (distance-2) witnesses on Q_4..Q_7
     for n in (4, 5, 6, 7):
-        # mod-3: every Q_4 has >= 5 deleted vertices, best density >= 2/3
+        # mod-3: every Q_4 has >= 5 deleted vertices (so |S cap Q_4| <= 11), best density >= 2/3
         best3 = Fraction(0)
         for r in range(3):
             bits = [1 if (v.bit_count() % 3) != r else 0 for v in range(1 << n)]
@@ -408,6 +410,16 @@ def main() -> None:
             if d > best3:
                 best3 = d
         assert best3 >= Fraction(2, 3)
+        # mod-2: every Q_4 has exactly 8 deleted vertices (exact parity 1/2)
+        for r in range(2):
+            bits = [1 if (v.bit_count() % 2) != r else 0 for v in range(1 << n)]
+            for dims in combinations(range(n), 4):
+                other = [d for d in range(n) if d not in dims]
+                for fix in range(1 << (n - 4)):
+                    base = sum(((fix >> k) & 1) << d for k, d in enumerate(other))
+                    cnt = sum(bits[base | sum(((v >> k) & 1) << d for k, d in enumerate(dims))] for v in range(16))
+                    assert cnt == 8
+            assert Fraction(sum(bits), 1 << n) == Fraction(1, 2)
         # mod-4: distance-2 doubly-punctured Q_4 free with best density >= 3/4
         best4 = Fraction(0)
         for r in range(4):
@@ -424,7 +436,7 @@ def main() -> None:
         assert best4 >= Fraction(3, 4)
 
     elapsed_ms = (time.monotonic_ns() - t0) // 1_000_000
-    print(f"[6/6] PASS: Modular witnesses verified across Q_4..Q_7 (mod-3 >= 2/3 for 5-hit & antipodal, mod-4 >= 3/4 for dist-2) ({elapsed_ms} ms total)")
+    print(f"[6/6] PASS: Modular witnesses verified across Q_4..Q_7 (mod-3 >= 2/3, mod-2 == 1/2, mod-4 >= 3/4) ({elapsed_ms} ms total)")
 
 
 if __name__ == "__main__":

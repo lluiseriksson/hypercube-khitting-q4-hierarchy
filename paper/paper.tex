@@ -31,7 +31,7 @@
 \newcommand{\exv}{\mathrm{ex}_v}
 \newcommand{\piv}{\pi_v}
 
-\title{\bfseries Exact $5$-Hitting Density $\gamma_4^{(5)} = 1/3$ with Quantitative Stability and the Complete $k$-Hitting Hierarchy of the $4$-Cube}
+\title{\bfseries Exact $5$-Hitting Density $\gamma_4^{(5)} = 1/3$ with Quantitative Stability and the Lower $k$-Hitting Hierarchy of the $4$-Cube}
 
 \author{Lluis Eriksson\\
 \small Independent Researcher, \"Ostersund, Sweden\\
@@ -52,7 +52,7 @@ Using an exact zero-gap rational $L D L^\top$ positive-definite flag-algebra cer
 \qquad \text{with quantitative stability margin } \frac{1}{80}
 \]
 on all $369$ non-mod-$3$ admissible $Q_4$-orbits: every $(Q_4, 5)$-hitting set of density $1/3 + \varepsilon$ has at most $80\varepsilon + O(1/n)$ of its $Q_4$-subcubes outside the two mod-$3$ orbits.
-We further certify the entire $Q_4$ $k$-hitting hierarchy ($3 \le k \le 7$) and both even-distance doubly-punctured $4$-cubes via compact exact integer Cholesky certificates ($27{,}880$ bytes total):
+We further certify the entire lower $Q_4$ $k$-hitting hierarchy ($3 \le k \le 7$, up to the parity threshold $\gamma_4^{(8)} = 1/2$) and both even-distance doubly-punctured $4$-cubes via compact exact integer Cholesky certificates ($27{,}880$ bytes total):
 \begin{align*}
 \gamma_4^{(2)} \le \frac{1}{4} < \frac{5{,}271{,}571}{20{,}480{,}000} &\le \gamma_4^{(3)} \le \gamma_4^{(4)} \le \gamma_4^{(5)} = \frac{1}{3},
 \qquad \gamma_4^{(4)} \ge \frac{59{,}870{,}137}{192{,}000{,}000} > \frac{31}{100},\\
@@ -62,7 +62,7 @@ We further certify the entire $Q_4$ $k$-hitting hierarchy ($3 \le k \le 7$) and 
 establishing unconditional strict separations $\gamma_4^{(2)} < \gamma_4^{(3)}$ and $\gamma_4^{(5)} < \gamma_4^{(6)}$, together with strict $4/5$ separation for both even-distance doubly-punctured $4$-cubes:
 $\piv(Q_4 \setminus \{0000, 1111\}) \le \frac{79{,}798{,}843}{102{,}400{,}000} < \frac{39}{50} < \frac{4}{5}$ and
 $\frac{3}{4} \le \piv(Q_4 \setminus \{0000, 0011\}) \le \frac{6{,}212{,}457}{8{,}000{,}000} < \frac{78}{100} < \frac{4}{5}$.
-Every theorem includes an explicit all-$n$ finite-dimension envelope (for example, $\exv(Q_n, \mathcal{F}_{\ge 12}(Q_4))/2^n \le \frac{2}{3} + \frac{359}{80(n-3)} + \frac{53}{30(n-2)(n-3)} < 11/16$ for all $n \ge 219$), verified by dual AST-audited zero-float pure-stdlib Python scripts (including verbatim exact \texttt{Fraction} global-to-local SOS identity audits) and a zero-dependency Lean~4.31.0 formalization.
+Every certificate yields an explicit all-$n$ finite-dimension envelope tabulated in full (for example, $\exv(Q_n, \mathcal{F}_{\ge 12}(Q_4))/2^n \le \frac{2}{3} + \frac{359}{80(n-3)} + \frac{53}{30(n-2)(n-3)} < 11/16$ for all $n \ge 219$), verified by dual AST-audited zero-float pure-stdlib Python scripts (including verbatim exact \texttt{Fraction} global-to-local SOS identity audits) and a zero-dependency Lean~4.31.0 formalization.
 \end{abstract}
 
 \section{Introduction}
@@ -82,7 +82,8 @@ exists and satisfies $k/2^d \le \gamma_d^{(k)} \le \gamma_d^{(k+1)}$.
 In dimension~$2$, Kostochka~\cite{kostochka1976} and Johnson--Entringer~\cite{johnson_entringer1989} determined $\gamma_2^{(1)} = 1/3$, while $\gamma_2^{(2)} = 1/2$ follows trivially from $Q_2$-averaging and parity.
 In dimension~$3$, Baber~\cite{baber2012} used Razborov's flag algebras~\cite{razborov2007} to prove the exact value $\gamma_3^{(2)} = 1/3$ (strictly separating $\gamma_3^{(1)} \le 1/4 < \gamma_3^{(2)} = 1/3$), while $\gamma_3^{(4)} = 1/2$ is immediate from $Q_3$-averaging ($4/8 = 1/2$).
 In dimension~$4$, companion $Q_5$-lifted flag-algebra certificates established $\gamma_4^{(1)} > 3/20$~\cite{eriksson2026q4hit} and the strict $2$-hitting separation $\gamma_4^{(1)} \le 1/5 < 21/100 < \gamma_4^{(2)} \le 1/4$~\cite{eriksson2026q4v}.
-However, no exact value of $\gamma_4^{(k)}$ for any non-trivial $k \notin \{8, 16\}$ was previously known, nor were strict separations established across the higher steps $k = 3, 4, 5, 6, 7$ of the $Q_4$ hitting hierarchy.
+In the upper half $9 \le k \le 16$, complements of modular layers give $\gamma_4^{(9)} \le \gamma_4^{(10)} \le 2/3$ (mod~$3$), $\gamma_4^{(11)} \le 3/4$ (mod~$4$), and $\gamma_4^{(12)} \le 4/5$ (mod~$5$), whereas $\gamma_4^{(13)} = \gamma_4^{(14)} = \gamma_4^{(15)} = \gamma_4^{(16)} = 1$ follow immediately by a radius-$1$ double count: if $|S \cap V(C)| \le 3$ for every $Q_4$-subcube $C$, then every Hamming ball $B_1(w)$ contains at most $3$ vertices of $S$ (any $4$ vertices in $B_1(w)$ lie in a common $Q_4$), yielding $(n+1)|S| \le 3 \cdot 2^n$ and $|S|/2^n \to 0$.
+However, no non-trivial exact value of $\gamma_4^{(k)}$ for $k \in \{1,\dots,7\} \cup \{9,\dots,12\}$ was previously known, nor were strict separations established across the lower hierarchy $3 \le k \le 7$ up to the parity threshold $\gamma_4^{(8)} = 1/2$.
 
 \subsection{Main Results}
 
@@ -102,7 +103,7 @@ Furthermore, for every $n \ge 4$ and every $(Q_4, 5)$-hitting set $T \subseteq V
 In particular, $\delta_{\mathrm{non\text{-}mod3}}(T) \le 80\,(|T|/2^n - 1/3) + O(1/n)$, and $\min_T |T|/2^n > 5/16$ (strictly beating $Q_4$-averaging) for every finite dimension $n \ge 219$ (sharp at $n = 218$).
 \end{theorem}
 
-\begin{theorem}[Complete $Q_4$ $k$-hitting hierarchy ($3 \le k \le 7$) and strict separations]\label{thm:hierarchy}
+\begin{theorem}[Lower $Q_4$ $k$-hitting hierarchy ($3 \le k \le 7$) and strict separations]\label{thm:hierarchy}
 The $k$-hitting densities of $Q_4$-subcubes satisfy the exact rational bounds
 \begin{align*}
 \gamma_4^{(2)} \;\le\; \frac{1}{4} \;<\; \frac{5{,}271{,}571}{20{,}480{,}000} &= 0.257400927734375 \;\le\; \gamma_4^{(3)} \;\le\; \frac{1}{3},\\
@@ -110,7 +111,8 @@ The $k$-hitting densities of $Q_4$-subcubes satisfy the exact rational bounds
 \gamma_4^{(5)} = \frac{1}{3} \;<\; \frac{43}{100} \;<\; \frac{165{,}741{,}439}{384{,}000{,}000} &= 0.431618330729166\ldots \;\le\; \gamma_4^{(6)} \;\le\; \frac{1}{2},\\
 \frac{48}{100} \;<\; \frac{30{,}835{,}573}{64{,}000{,}000} &= 0.481805828125 \;\le\; \gamma_4^{(7)} \;\le\; \gamma_4^{(8)} = \frac{1}{2}.
 \end{align*}
-In particular, both threshold jumps $\gamma_4^{(2)} < \gamma_4^{(3)}$ and $\gamma_4^{(5)} < \gamma_4^{(6)}$ are strictly separated unconditionally.
+In particular, both modular threshold jumps $\gamma_4^{(2)} < \gamma_4^{(3)}$ and $\gamma_4^{(5)} < \gamma_4^{(6)}$ are strictly separated unconditionally.
+Moreover, each bound admits an explicit all-$n$ finite-dimension envelope $\exv(Q_n, \mathcal{F}_{>16-k}(Q_4))/2^n \le L + C_1/(n-3) + C_2/((n-2)(n-3))$ with exact rational constants $(C_1, C_2)$ and sharp dimension crossovers tabulated in Tables~\ref{tab:c31}--\ref{tab:env}.
 \end{theorem}
 
 \begin{theorem}[Even-distance doubly-punctured $4$-cubes]\label{thm:doubly}
@@ -127,8 +129,8 @@ Moreover, finite-$n$ separation below $4/5$ holds for all $n \ge 408$ ($d = 4$, 
 \centering
 \includegraphics[width=\textwidth]{figures/khitting_q4_hierarchy.pdf}
 \caption{Summary of Theorems~\ref{thm:exact5}--\ref{thm:doubly}.
-(a) Complete $Q_4$ $k$-hitting hierarchy ($1 \le k \le 8$), showing exact $\gamma_4^{(5)} = 1/3$ (stability $1/80$), strict separations $\gamma_4^{(2)} \le 1/4 < \gamma_4^{(3)}$ and $\gamma_4^{(5)} = 1/3 < \gamma_4^{(6)}$, and comparison against trivial $Q_4$-averaging ($k/16$) and modular layer upper bounds ($1/5, 1/4, 1/3, 1/2$).
-(b) Explicit all-$n$ finite-dimension envelopes for $\mathcal{F}_{\ge 12}(Q_4)$ ($< 11/16$ for $n \ge 219$) and both even-distance doubly-punctured $4$-cubes ($< 4/5$ for $n \ge 395$ and $n \ge 408$).}
+(a) Lower $Q_4$ $k$-hitting hierarchy ($1 \le k \le 8$), visually distinguishing prior companion bounds ($k=1,2$~\cite{eriksson2026q4hit,eriksson2026q4v}, dashed) from this work ($3 \le k \le 7$, solid), showing exact $\gamma_4^{(5)} = 1/3$ (stability $1/80$), strict separations $\gamma_4^{(2)} \le 1/4 < \gamma_4^{(3)}$ and $\gamma_4^{(5)} = 1/3 < \gamma_4^{(6)}$, trivial $Q_4$-averaging ($k/16$), and modular layer upper bounds ($1/5, 1/4, 1/3, 1/2$).
+(b) Explicit all-$n$ finite-dimension envelopes for $\mathcal{F}_{\ge 12}(Q_4)$ ($< 11/16$ for $n \ge 219$) and both even-distance doubly-punctured $4$-cubes ($< 4/5$ for $n \ge 395$ and $n \ge 408$), with labeled reference thresholds $4/5$, $11/16$, and $2/3$.}
 \label{fig:khit}
 \end{figure}
 
@@ -148,31 +150,59 @@ Hence its complement $V(Q_n) \setminus L_{n,r}^{(4)}$ induces no copy of $Q_4^{(
 \end{enumerate}
 \end{proposition}
 
-\begin{remark}[Even vs.\ odd deletion distance]
-Every induced copy of $Q_4^{(-2, d)}$ in $Q_n$ ($d \in \{2, 4\}$) spans a unique $Q_4$-subcube: for $d = 2$ (say missing $\{0000, 0011\}$), the antipodal vertex $1111$ has all four neighbors in $Q_4^{(-2,2)}$ and layer-by-layer common-neighbor rigidity fixes the entire $Q_4$-subcube; for $d = 4$ (missing $\{0000, 1111\}$), every weight-$1$ vertex has three weight-$2$ neighbors forming three $C_4$'s with common weight-$3$ completions that uniquely determine all four coordinate directions.
+\begin{remark}[Even vs.\ odd deletion distance and unique $Q_4$-span rigidity]
+Every copy of $Q_4^{(-2, d)}$ in $Q_n$ ($d \in \{2, 4\}$) spans a unique $Q_4$-subcube (so forbidding $Q_4^{(-2,d)}$ inside every $Q_4$-subcube of $Q_n$ is equivalent to forbidding $Q_4^{(-2,d)}$ globally in $Q_n$).
+For $d = 2$ (say missing $\{0000, 0011\}$), the antipodal vertex $1111$ has all four neighbors in $Q_4^{(-2,2)}$ (fixing four coordinate directions) and layer-by-layer common-neighbor rigidity in $Q_n$ uniquely determines all remaining vertices of the $Q_4$-subcube.
+For $d = 4$ (missing $\{0000, 1111\}$), pick a weight-$1$ vertex $a_1$: its three weight-$2$ neighbors $b_{12}, b_{13}, b_{14}$ determine three distinct coordinate directions $i_2, i_3, i_4$, and their pairwise common weight-$3$ neighbors $c_2, c_3, c_4$ fix all $7$ vertices of a $Q_3 \setminus \{v\}$ in coordinates $\{i_2, i_3, i_4\}$.
+Next, a second weight-$1$ vertex $a_2$ adjacent to $b_{12}$ cannot step along $i_2$ (which would land on $a_1$) or along $i_3, i_4$ (which would land on $c_4, c_3$), so the edge $b_{12} a_2$ forces the fourth coordinate direction $i_1$; the remaining weight-$1,2,3$ vertices are then uniquely fixed by common-neighbor rigidity inside the $Q_4$ spanned by $\{i_1, i_2, i_3, i_4\}$.
 Numerically, the $Q_4$-level SDP separates both even-distance deletions ($d = 2$: $0.7764$, $d = 4$: $0.7792$) strictly below $4/5$, whereas both odd-distance deletions ($d = 1, 3$) plateau at $4/5$.
 \end{remark}
 
 \section{Exact Zero-Gap Rational \texorpdfstring{$L D L^\top$}{LDL\^{}T} Proof of \texorpdfstring{$\gamma_4^{(5)} = 1/3$}{gamma\_4\^{}(5) = 1/3} and Stability}
 
-For any vertex subset $S \subseteq V(Q_n)$ ($n \ge 4$), we use the two $Q_4$-scale positive semidefinite flag-algebra blocks $Q_{02}^{(t)} \in \Z^{6 \times 6}_{\succeq 0}$ ($t \in \{0,1\}$, rooted at a vertex $v$ with $Q_2$-flag index $f(v, \{a,b\}) = (\mathbf{1}_S(v \oplus e_a) + \mathbf{1}_S(v \oplus e_b)) + 3\,\mathbf{1}_S(v \oplus e_a \oplus e_b) \in \{0,\dots,5\}$) and $Q_{23}^{(\sigma)} \in \Z^{16 \times 16}_{\succeq 0}$ ($\sigma \in \{0,1,3,6,7,15\}$, rooted at an oriented $Q_2$-subcube with parallel $Q_2$-extension $e \in \{0,\dots,15\}$; zero off those $6$ canonical types).
+For any vertex subset $S \subseteq V(Q_n)$ ($n \ge 4$), let $N_4(n) := \binom{n}{4} 2^{n-4}$ be the number of $Q_4$-subcubes in $Q_n$.
+We use two $Q_4$-scale positive semidefinite flag-algebra blocks:
+\begin{itemize}[leftmargin=1.6em, itemsep=2pt]
+\item $Q_{02}^{(t)} \in \Z^{6 \times 6}_{\succeq 0}$ ($t \in \{0,1\}$), rooted at a vertex $v$ with unordered $Q_2$-flag index $f(v, \{a,b\}) := (\mathbf{1}_S(v \oplus e_a) + \mathbf{1}_S(v \oplus e_b)) + 3\,\mathbf{1}_S(v \oplus e_a \oplus e_b) \in \{0,\dots,5\}$;
+\item $Q_{23}^{(\sigma)} \in \Z^{16 \times 16}_{\succeq 0}$ ($\sigma \in \{0,1,3,6,7,15\}$, zero off these $6$ canonical $B_2$-orbit representatives), rooted at an oriented $Q_2$-subcube $R = (r_0, r_1, r_2, r_3) := (v_0, v_0 \oplus e_a, v_0 \oplus e_b, v_0 \oplus e_a \oplus e_b)$ with root bitmask $S|_R := \sum_{i=0}^{3} \mathbf{1}_S(r_i)\,2^i \in \{0,\dots,15\}$ and parallel $Q_2$-extension bitmask $e_c := \sum_{i=0}^{3} \mathbf{1}_S(r_i \oplus e_c)\,2^i \in \{0,\dots,15\}$ along coordinate $c \notin \{a,b\}$ (with $0$-based standard basis $e_0, \dots, e_{15} \in \Z^{16}$).
+\end{itemize}
 At integer denominator scale $D_{\mathrm{sc}}$ ($D_{\mathrm{sc}} = D_Y = 240$ for Theorem~\ref{thm:exact5}; $D_{\mathrm{sc}} = S^2 = 16{,}000{,}000$ for Theorems~\ref{thm:hierarchy}--\ref{thm:doubly}), let $D_4 := 384 D_{\mathrm{sc}}$.
 For each $Q_4$-subcube $H$, its exact integer local score is
 \begin{align*}
 f_4(H) :={}& 24 D_{\mathrm{sc}} |S \cap V(H)|
- + 4 \sum_{v \in V(H)} \sum_{\{I, J\} \text{ disj.}} Q_{02}^{(\mathbf{1}_S(v))}[f(v,I), f(v,J)] \\
-&+ 2 \sum_{(R \text{ ori. } Q_2,\, c_1 \neq c_2) \subset H} Q_{23}^{(S|_R)}[e_{c_1}, e_{c_2}],
+ + 4 \sum_{v \in V(H)} \sum_{(I, J) \text{ ord. disj.}} Q_{02}^{(\mathbf{1}_S(v))}[f(v,I), f(v,J)] \\
+&+ 2 \sum_{\substack{R \text{ ori. } Q_2 \subset H \\ \{c_1, c_2\} = \mathrm{dir}(H)\setminus \mathrm{dir}(R)}} Q_{23}^{(S|_R)}[e_{c_1}, e_{c_2}],
 \end{align*}
-yielding the exact global-to-local sum-of-squares identity on $Q_n$ ($n \ge 4$):
+where the first quadratic sum ranges over all $6$ ordered pairs $(I, J)$ of disjoint $2$-subsets of $\mathrm{dir}(H)$ ($96$ terms in $H$, equivalently $8\sum_{\{I,J\}}$ by symmetry of $Q_{02}^{(t)}$), and the second ranges over all $192$ pairs of an oriented $Q_2$-root $R \subset H$ with its unordered pair $\{c_1, c_2\}$ of complementary directions (equivalently $\sum_{c_1 \neq c_2}$ by symmetry of $Q_{23}^{(\sigma)}$).
+
+Globally on $Q_n$, for each vertex $v \in V(Q_n)$ let $u_{02}(v) \in \Z_{\ge 0}^{6}$ count the $\binom{n}{2}$ coordinate pairs $\{a,b\}$ realizing each $Q_2$-flag index at $v$, and for each oriented $Q_2$-subcube $R \subset Q_n$ let $u_{23}(R) \in \Z_{\ge 0}^{16}$ count the $n - 2$ parallel directions $c \notin \mathrm{dir}(R)$ realizing each extension bitmask.
+Setting
+\begin{align*}
+\Sigma_{02}(S) &:= \frac{1}{96\,N_4(n)\,D_{\mathrm{sc}}} \sum_{v \in V(Q_n)} u_{02}(v)^\top Q_{02}^{(\mathbf{1}_S(v))} u_{02}(v) \ge 0,\\
+\Sigma_{23}(S) &:= \frac{1}{384\,N_4(n)\,D_{\mathrm{sc}}} \sum_{R \text{ ori. } Q_2 \subset Q_n} u_{23}(R)^\top Q_{23}^{(S|_R)} u_{23}(R) \ge 0,
+\end{align*}
+and separating each quadratic expansion into its disjoint pairs (collected into $\sum_{H \in \mathcal{Q}_4(Q_n)} f_4(H)$), single-coordinate overlaps $R_{02}^{(1)}(S)$, and diagonal terms $R_{02}^{(2)}(S)$ and $R_{23}(S)$ yields the exact global-to-local sum-of-squares identity on $Q_n$ ($n \ge 4$):
 \begin{equation}\label{eq:q4sos}
 \frac{|S|}{2^n} + \Sigma_{02}(S) + \Sigma_{23}(S)
-\;=\; \frac{1}{N_4(n)\,D_4} \sum_{H \in \mathcal{Q}_4(Q_n)} f_4(H) + R_{02}^{(1)}(S) + R_{23}(S) + R_{02}^{(2)}(S),
+\;=\; \frac{1}{N_4(n)\,D_4} \sum_{H \in \mathcal{Q}_4(Q_n)} f_4(H) + R_{02}^{(1)}(S) + R_{23}(S) + R_{02}^{(2)}(S).
 \end{equation}
-where $\Sigma_{02}(S), \Sigma_{23}(S) \ge 0$, $R_{23}(S) \le d_{23}^{\max}/(48 D_{\mathrm{sc}}(n-3))$, $R_{02}^{(1)}(S) \le \mathrm{ov}_1^{\max}/(12 D_{\mathrm{sc}}(n-3))$, and $R_{02}^{(2)}(S) \le d_{02}^{\max}/(4 D_{\mathrm{sc}}(n-2)(n-3))$.
+Counting non-disjoint incidences directly gives the exact all-$n$ remainder bounds
+\[
+R_{23}(S) \le \frac{d_{23}^{\max}}{48 D_{\mathrm{sc}}(n-3)}, \qquad
+R_{02}^{(1)}(S) \le \frac{\mathrm{ov}_1^{\max}}{12 D_{\mathrm{sc}}(n-3)}, \qquad
+R_{02}^{(2)}(S) \le \frac{d_{02}^{\max}}{4 D_{\mathrm{sc}}(n-2)(n-3)},
+\]
+where $d_{23}^{\max} := \max_{\sigma, e} Q_{23}^{(\sigma)}[e,e]$, $\mathrm{ov}_1^{\max} := \max_{t, f_1, f_2} Q_{02}^{(t)}[f_1, f_2]$, and $d_{02}^{\max} := \max_{t, f} Q_{02}^{(t)}[f,f]$.
+Combining the $O(1/(n-3))$ terms via $C_1 := \frac{d_{23}^{\max}}{48 D_{\mathrm{sc}}} + \frac{\mathrm{ov}_1^{\max}}{12 D_{\mathrm{sc}}}$ and $C_2 := \frac{d_{02}^{\max}}{4 D_{\mathrm{sc}}}$ produces the explicit all-$n$ finite-dimension envelope
+\begin{equation}\label{eq:env}
+\frac{|S|}{2^n} \;\le\; L + \frac{C_1}{n - 3} + \frac{C_2}{(n - 2)(n - 3)}
+\qquad \text{for every } n \ge 4,
+\end{equation}
+where $L := (\max_{H \text{ adm.}} f_4(H))/D_4$ (Table~\ref{tab:env}).
 
 \subsection{Orthogonal-Complement Projection onto the Mod-\texorpdfstring{$3$}{3} Extremal Nullspace}
 
-To prove $\gamma_4^{(5)} = 1/3$ with \emph{zero} rounding loss (avoiding any floating-point gap above $2/3$), observe that on a mod-$3$ extremal set $S_{n,r} = \{x : |x|_1 \not\equiv r \pmod 3\}$, every $Q_4$-subcube lies in one of two $B_4$-orbits: orbit $386$ (size $11$, weight $2/3$) or orbit $388$ (size $10$, weight $1/3$), giving exact average density $\frac{2}{3}\cdot\frac{11}{16} + \frac{1}{3}\cdot\frac{10}{16} = \frac{2}{3}$.
+To prove $\gamma_4^{(5)} = 1/3$ with \emph{zero} rounding loss (avoiding any floating-point gap above $2/3$), observe that on a mod-$3$ extremal set $S_{n,r} = \{x : |x|_1 \not\equiv r \pmod 3\}$, every $Q_4$-subcube lies in one of two $B_4$-orbits: orbit $386$ (size $11$, asymptotic frequency $2/3$, and $2/3 + O(2^{-n})$ on finite $Q_n$) or orbit $388$ (size $10$, asymptotic frequency $1/3$, and $1/3 + O(2^{-n})$ on finite $Q_n$), giving limiting average density $\frac{2}{3}\cdot\frac{11}{16} + \frac{1}{3}\cdot\frac{10}{16} = \frac{2}{3}$.
 Computing the combined extremal moment matrices $M_{\mathrm{ext}} := 2 M[386] + M[388]$ reveals a striking algebraic collapse:
 \begin{itemize}[leftmargin=1.6em, itemsep=2pt]
 \item $M_{23,\mathrm{ext}}^{(\sigma)} \equiv 0$ identically for $\sigma \in \{0, 1, 3, 15\}$ (so we set $Q_{23}^{(\sigma)} := 0$ on those four types);
@@ -192,7 +222,7 @@ Maximizing the interior strict positive-definiteness margin together with the no
 \item $f_4(386) = f_4(388) = 61{,}440 = \frac{2}{3}\,D_4$ \emph{identically} (zero gap);
 \item Every one of the remaining $369$ admissible $Q_4$-orbits ($|S \cap Q_4| \le 11$) satisfies $f_4(o) \le 60{,}288 = \bigl(\frac{2}{3} - \frac{1}{80}\bigr) D_4$.
 \end{enumerate}
-Substituting $f_4(H) \le \frac{2}{3} D_4 - \frac{1}{80} D_4\,\mathbf{1}_{H \notin \{386, 388\}}$ into~\eqref{eq:q4sos} and evaluating the exact residual maxima ($d_{23}^{\max} = 10{,}992$, $\mathrm{ov}_1^{\max} = 10{,}176$, $d_{02}^{\max} = 1{,}696$, giving $C_{23} + C_{02}^{(1)} = 359/80$ and $C_{02}^{(2)} = 53/30$) yields~\eqref{eq:stab} and Theorem~\ref{thm:exact5} immediately.
+Substituting $f_4(H) \le \frac{2}{3} D_4 - \frac{1}{80} D_4\,\mathbf{1}_{H \notin \{386, 388\}}$ into~\eqref{eq:q4sos} and evaluating the exact residual maxima ($d_{23}^{\max} = 10{,}992$, $\mathrm{ov}_1^{\max} = 10{,}176$, $d_{02}^{\max} = 1{,}696$, giving $C_1 = 359/80$ and $C_2 = 53/30$) yields~\eqref{eq:stab} and Theorem~\ref{thm:exact5} immediately.
 
 \begin{table}[t]
 \centering
@@ -215,6 +245,27 @@ $Q_4^{(-2,2)}$ (dist.\ $2$) & $399$ & $6{,}212{,}457 / 8{,}000{,}000$ & $1{,}787
 \end{tabular}
 \end{table}
 
+\begin{table}[t]
+\centering
+\caption{Exact all-$n$ finite-dimension envelope constants $(C_1, C_2)$ in~\eqref{eq:env} and sharp crossover thresholds (each threshold strictly beats either $Q_4$-averaging $(16-k)/16$, the mod-$4$ barrier $3/4$, or Kostochka's $4/5$ barrier).}
+\label{tab:env}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Problem & Exact $C_1$ & Exact $C_2$ & Target & Sharp $n_0$ (fails $n_0 - 1$) \\
+\midrule
+$\gamma_4^{(5)}$ (EXACT) & $359 / 80$ & $53 / 30$ & $< 11/16$ ($Q_4$-avg.) & $n \ge 219$ \\
+$\gamma_4^{(3)}$ & $7{,}906{,}709 / 500{,}000$ & $6{,}032{,}001 / 8{,}000{,}000$ & $< 3/4$ (mod-$4$) & $n \ge 2140$ \\
+$\gamma_4^{(4)}$ & $627{,}973{,}479 / 32{,}000{,}000$ & $3{,}548{,}051 / 3{,}200{,}000$ & $< 3/4$ (mod-$4$/avg.) & $n \ge 321$ \\
+$\gamma_4^{(6)}$ & $200{,}010{,}841 / 3{,}200{,}000$ & $5{,}331{,}481 / 320{,}000$ & $< 5/8$ ($Q_4$-avg.) & $n \ge 1108$ \\
+$\gamma_4^{(7)}$ & $1{,}625{,}259{,}963 / 64{,}000{,}000$ & $9{,}422{,}153 / 4{,}000{,}000$ & $< 9/16$ ($Q_4$-avg.) & $n \ge 577$ \\
+$Q_4^{(-2,4)}$ & $6{,}696{,}609 / 800{,}000$ & $32{,}399{,}807 / 32{,}000{,}000$ & $< 4/5$ (mod-$5$) & $n \ge 408$ \\
+$Q_4^{(-2,2)}$ & $36{,}685{,}529 / 4{,}000{,}000$ & $9{,}545{,}789 / 8{,}000{,}000$ & $< 4/5$ (mod-$5$) & $n \ge 395$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \section{Dual Zero-Float Verification and Lean~4.31.0 Scope Audit}
 
 All seven compact certificates ($27{,}880$ bytes total; Table~\ref{tab:c31}) are audited completely outside the floating-point solver in three transparent layers:
@@ -229,10 +280,10 @@ In \texttt{verify/}, \texttt{verify\_cross\_and\_invariance.py} checks Burnside 
 
 \item \textbf{Zero-dependency Lean~4.31.0 formalization.}\\
 The module \texttt{lean/KHitQ4/HierarchyAndEnvelopes.lean} compiles under Lean~4.31.0 with zero external dependencies, no \texttt{sorry} or \texttt{admit}, no \texttt{native\_decide}, and standard axioms only.
-It formally proves Proposition~\ref{prop:layers}'s all-$n$ mod-$3$, mod-$2$, and mod-$4$ hitting theorems and pigeonhole lower bounds, both PSD lemmas (\texttt{dotInt\_self\_nonneg} and \texttt{weightedSqSum\_nonneg}), exact zero-gap $2/3$ and $1/80$ stability arithmetic, all ten exact rational reductions and strict hierarchy separations, and universal all-$n$ monotonicity proving all seven sharp dimension crossovers of Table~\ref{tab:c31}.
+It formally proves the binomial-weight layer counting inequalities (\nolinkurl{mod3_hits_every_q4_at_least_five}, \nolinkurl{mod2_hits_every_q4_exact_eight}, and \nolinkurl{mod4_dichotomy_antipodal_or_four}) and modular pigeonhole bounds on $\mathbb{N}$, both PSD lemmas (\nolinkurl{dotInt_self_nonneg} and \nolinkurl{weightedSqSum_nonneg}), exact zero-gap $2/3$ and $1/80$ stability arithmetic, all ten exact rational reductions and strict hierarchy separations, and universal all-$n$ monotonicity proving all seven sharp dimension crossovers of Tables~\ref{tab:c31}--\ref{tab:env}.
 \end{enumerate}
 
-For transparency of scope: the $402$-orbit $B_4$ enumeration, exact \texttt{Fraction} $L D L^\top$ factorizations, and orbit-by-orbit score evaluations execute in Layers~1 and~2 (two independently structured pure-stdlib zero-float Python verifiers), while Layer~3 formally proves the modular layer constructions, PSD sum-of-squares lemmas, rational reductions, and universal all-$n$ envelope crossovers in Lean~4.
+For transparency of scope: the $402$-orbit $B_4$ enumeration, exact \texttt{Fraction} $L D L^\top$ factorizations, orbit-by-orbit score evaluations, and concrete $Q_4 \dots Q_7$ hypercube incidence witnesses execute in Layers~1 and~2 (two independently structured pure-stdlib zero-float Python verifiers), while Layer~3 formally proves the binomial-weight layer counts, pigeonhole density bounds, PSD sum-of-squares lemmas, rational reductions, and universal all-$n$ envelope crossovers in Lean~4 (hypercube subcube incidence and the antipodal distance-$4$ geometry of Proposition~\ref{prop:layers}(c) are established in Section~2 and exhaustively checked on $Q_4 \dots Q_7$ in Layer~1).
 
 \section{Open Problems}
 

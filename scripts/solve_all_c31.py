@@ -142,16 +142,24 @@ cert5 = {
     "Y02_0": Ys[0].tolist(), "Y02_1": Ys[1].tolist(),
     "Y23_6": Ys[2].tolist(), "Y23_7": Ys[3].tolist(),
 }
-out_dir = pathlib.Path("/srv/work/pc-main/c31-khitting-q4/certs")
+out_dir = pathlib.Path(__file__).resolve().parent.parent / "certs"
+out_dir.mkdir(parents=True, exist_ok=True)
 (out_dir / "cert_gamma4_5_exact.json").write_text(json.dumps(cert5, separators=(",", ":")), encoding="utf-8")
-print(f"[EXACT gamma_4^(5)=1/3] CERTIFIED! DEN4={DEN_EX}, target={target}=2/3, max_other={max_other}, stability_margin={stab_margin} ({(out_dir / "cert_gamma4_5_exact.json").stat().st_size:,} B)")
+print(f"[EXACT gamma_4^(5)=1/3] CERTIFIED! DEN4={DEN_EX}, target={target}=2/3, max_other={max_other}, stability_margin={stab_margin} ({(out_dir / 'cert_gamma4_5_exact.json').stat().st_size:,} B)")
 
-# 2. Exact integer Cholesky Q_4 certificates for gamma_4^(3), gamma_4^(4), gamma_4^(6), gamma_4^(7), and Q_4\{0,15}!
+# 2. Exact integer Cholesky Q_4 certificates for gamma_4^(3), gamma_4^(4), gamma_4^(6), gamma_4^(7), Q_4\{0000,1111}, and Q_4\{0000,0011}!
 def has_antipodal(m):
     if m.bit_count() >= 15: return True
     if m.bit_count() == 14:
         miss = [v for v in range(16) if not ((m >> v) & 1)]
         return (miss[0] ^ miss[1]) == 15
+    return False
+
+def has_dist2(m):
+    if m.bit_count() >= 15: return True
+    if m.bit_count() == 14:
+        miss = [v for v in range(16) if not ((m >> v) & 1)]
+        return (miss[0] ^ miss[1]).bit_count() == 2
     return False
 
 specs = [
@@ -160,6 +168,7 @@ specs = [
     ("gamma4_6", lambda m: m.bit_count() <= 10),
     ("gamma4_7", lambda m: m.bit_count() <= 9),
     ("q4_antipodal", lambda m: not has_antipodal(m)),
+    ("q4_dist2", lambda m: not has_dist2(m)),
 ]
 S = 4000
 DEN4 = 384 * S * S
@@ -198,4 +207,4 @@ for name, keep_fn in specs:
     p = out_dir / f"cert_{name}.json"
     p.write_text(json.dumps(cdict, separators=(",", ":")), encoding="utf-8")
     print(f"[{name:12s}] |orbs|={len(keep):3d}, pi_v <= {pi_f} ({float(pi_f):.8f}), hit >= {hit_f} ({float(hit_f):.8f}) [{p.stat().st_size:,} B]")
-print(f"All 6 Cycle 31 exact certificates generated in {time.time()-t0:.2f}s!")
+print(f"All 7 Cycle 31 exact certificates generated in {time.time()-t0:.2f}s!")

@@ -184,12 +184,12 @@ theorem all_exact_reductions :
     4787930580 * d4PiD = d4PiN * den4 ∧
     4771166976 * d2PiD = d2PiN * den4 := by decide
 
-/-- Unconditional strict separations across the `Q_4` k-hitting hierarchy:
+/-- Unconditional strict separations across the lower `Q_4` k-hitting hierarchy:
   `1/4 < g3Hit < 31/100 < g4Hit < 1/3 = γ_4^(5) < 43/100 < g6Hit < 48/100 < g7Hit < 1/2`. -/
 theorem strict_khitting_hierarchy :
-    g3PiD < 4 * g3HitN ∧
+    g3PiD < 4 * g3HitN ∧ 100 * g3HitN < 31 * g3PiD ∧
     31 * g4PiD < 100 * g4HitN ∧ 3 * g4HitN < g4PiD ∧
-    43 * g6PiD < 100 * g6HitN ∧ g6PiD < 3 * g6HitN ∧
+    43 * g6PiD < 100 * g6HitN ∧ g6PiD < 3 * g6HitN ∧ 100 * g6HitN < 48 * g6PiD ∧
     48 * g7PiD < 100 * g7HitN ∧ 2 * g7HitN < g7PiD := by decide
 
 /-- Strict 4/5 separation for both even-distance doubly-punctured 4-cubes:

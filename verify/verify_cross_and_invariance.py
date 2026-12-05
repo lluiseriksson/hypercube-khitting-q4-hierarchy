@@ -258,9 +258,10 @@ def main() -> None:
         S2 = c["scale_S"] * c["scale_S"]
         Q02 = [gram_from_L(c["L02"][str(t)]) for t in (0, 1)]
         Q23 = [gram_from_L(c["L23"][str(sig)]) for sig in q2_types]
+        global_to_local_q4_sos(4, q4_mod3, S2, Q02, Q23, B2, q2_idx)
         global_to_local_q4_sos(5, q5_mod2, S2, Q02, Q23, B2, q2_idx)
         global_to_local_q4_sos(5, q5_asym, S2, Q02, Q23, B2, q2_idx)
-    print("[3/5] PASS: Verbatim exact Fraction global-to-local SOS identity LHS == RHS (diff == 0) on all 7 certs")
+    print("[3/5] PASS: Verbatim exact Fraction global-to-local SOS identity LHS == RHS (diff == 0) on all 7 certs (Q_4, Q_5, Q_5_asym)")
 
     # [4/5] Quantitative stability check on q5_asym for gamma_4^(5) = 1/3
     non_ext = 0
